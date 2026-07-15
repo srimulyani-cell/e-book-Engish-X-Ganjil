@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2 - Sports and Events (Recount Text) | ENGLISH X Ganjil</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-bg: #0A0A0C;
+            --color-surface: #141419;
+            --color-gold: #D4AF37;
+            --color-gold-light: #F4E4A6;
+            --color-text: #F5F5F0;
+            --color-text-muted: #A0A0A0;
+            --font-main: 'Times New Roman', Times, serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-main);
+            line-height: 1.8;
+            font-size: 1.15rem;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 4px; }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            color: var(--color-gold-light);
+            letter-spacing: 0.5px;
+        }
+
+        .gold-text { color: var(--color-gold); }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: var(--font-main);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--color-gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Hero Chapter Header */
+        .chapter-hero {
+            padding: 5rem 5% 3rem;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .chapter-hero .breadcrumb {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .chapter-hero .breadcrumb a {
+            color: var(--color-gold);
+            text-decoration: none;
+        }
+
+        .chapter-hero .chapter-label {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--color-gold);
+            padding: 0.4rem 1.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .chapter-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chapter-hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-main);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-gold) 0%, #B8941F 100%);
+            color: var(--color-bg);
+            box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-gold);
+            border: 1px solid var(--color-gold);
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-block {
+            background: var(--color-surface);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 8px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-block h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-gold);
+            border-bottom: 2px solid var(--color-gold);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-block h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--color-gold-light);
+        }
+
+        .section-block p {
+            color: var(--color-text-muted);
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .section-block ul, .section-block ol {
+            padding-left: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-block li {
+            color: var(--color-text-muted);
+            margin-bottom: 0.7rem;
+        }
+
+        .section-block strong {
+            color: var(--color-text);
+        }
+
+        /* Definition Box */
+        .definition-box {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 4px solid var(--color-gold);
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .definition-box p {
+            color: var(--color-text);
+            font-style: italic;
+            margin: 0;
+        }
+
+        .definition-box .source {
+            color: var(--color-gold);
+            font-style: normal;
+            font-weight: 700;
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Example Text Box */
+        .example-box {
+            background: var(--color-bg);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .example-box::before {
+            content: 'EXAMPLE TEXT';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--color-gold);
+            color: var(--color-bg);
+            padding: 0.2rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 4px;
+        }
+
+        .example-box h4 {
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .example-box p {
+            color: var(--color-text);
+            font-style: italic;
+        }
+
+        .example-box .structure-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--color-gold);
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--color-surface);
+            font-size: 1.05rem;
+            font-family: var(--font-main);
+        }
+
+        th {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--color-gold);
+            font-weight: 700;
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 2px solid var(--color-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--color-text-muted);
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+            color: var(--color-text);
+        }
+
+        /* Important Points Box */
+        .important-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .important-box h3 {
+            color: var(--color-gold);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Chapter Navigation (Bottom) */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .chapter-nav a { flex: 1; min-width: 200px; }
+
+        /* Footer */
+        footer {
+            background: var(--color-surface);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--color-gold);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.6rem;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover { color: var(--color-gold); }
+
+        .footer-brand {
+            font-family: var(--font-main);
+            font-size: 1.8rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 2rem; }
+            .section-block { padding: 1.5rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav>
+        <a href="index.html" class="logo">ENGLISH X</a>
+        <ul class="nav-links">
+            <li><a href="index.html">🏠 Beranda</a></li>
+            <li><a href="index.html#chapters">📖 Daftar Bab</a></li>
+            <li><a href="index.html#about">✍️ Penulis</a></li>
+        </ul>
+    </nav>
+
+    <!-- Chapter Hero -->
+    <section class="chapter-hero">
+        <div class="breadcrumb">
+            <a href="index.html">ENGLISH X Ganjil</a> / 
+            <a href="index.html#chapters">Daftar Bab</a> / 
+            <a href="1.html">Bab 1</a>
+        </div>
+        <span class="chapter-label">BAB 2</span>
+        <h1>Sports and Events</h1>
+        <p class="subtitle">Recount Text — Menceritakan kembali pengalaman dan peristiwa olahraga masa lalu secara kronologis dengan struktur yang sistematis.</p>
+        <div class="hero-buttons">
+            <a href="1.html" class="btn btn-outline">← Bab Sebelumnya</a>
+            <a href="uji-formatif-2.html" class="btn btn-primary">📝 Uji Formatif Bab 2</a>
+            <a href="3.html" class="btn btn-outline">Bab Selanjutnya →</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- A. Pengertian -->
+        <div class="section-block">
+            <h2>A. Pengertian dan Hakikat Recount Text</h2>
+            <p><strong>Recount Text</strong> adalah jenis teks dalam bahasa Inggris yang berfungsi untuk menceritakan kembali peristiwa, pengalaman, atau kegiatan yang telah terjadi di masa lalu secara berurutan (kronologis). Teks ini tidak memiliki konflik atau komplikasi seperti dalam narrative text, melainkan hanya menyajikan urutan kejadian secara faktual atau personal.</p>
+            <p>Dalam bab ini, fokus pembelajaran diarahkan pada tema <em>Sports and Events</em> — yaitu menceritakan pengalaman mengikuti atau menyaksikan peristiwa olahraga, seperti class meeting, turnamen antar-kelas, atau event olahraga bersejarah. Melalui tema ini, <strong>siswa</strong> belajar menyusun cerita yang runtut, logis, dan menarik.</p>
+            
+            <h3>Definisi Menurut Para Ahli</h3>
+            <div class="definition-box">
+                <p>"A recount text retells events or experiences in the past. Its purpose is to inform or entertain the reader by presenting a sequence of events in chronological order."</p>
+                <span class="source">— Gerot & Wignell (2019)</span>
+            </div>
+            <div class="definition-box">
+                <p>"Recount is a text which retells past events. The generic structure consists of orientation, a series of events, and reorientation."</p>
+                <span class="source">— Anderson (2020)</span>
+            </div>
+            <p>Dalam Kurikulum Merdeka (Kemendikbudristek, 2022), recount text menjadi materi penting bagi <strong>siswa</strong> kelas X untuk mengembangkan kemampuan literasi naratif dan berpikir kronologis.</p>
+        </div>
+
+        <!-- B. Fungsi dan Tujuan -->
+        <div class="section-block">
+            <h2>B. Fungsi dan Tujuan Komunikatif</h2>
+            <p>Recount text memiliki beberapa fungsi strategis dalam komunikasi:</p>
+            <ol>
+                <li><strong>Fungsi Informatif</strong> — Memberikan informasi tentang peristiwa yang telah terjadi kepada pembaca.</li>
+                <li><strong>Fungsi Hiburan (Entertaining)</strong> — Menceritakan pengalaman pribadi yang menarik atau menghibur.</li>
+                <li><strong>Fungsi Reflektif</strong> — Membantu penulis merefleksikan pengalaman dan mengambil pelajaran dari peristiwa masa lalu.</li>
+                <li><strong>Fungsi Dokumentatif</strong> — Merekam kejadian penting (sejarah olahraga, event sekolah) agar tidak terlupakan.</li>
+            </ol>
+            <p><strong>Tujuan Komunikatif (Communicative Purpose):</strong> To retell past events or experiences in chronological order — menceritakan kembali peristiwa atau pengalaman masa lalu secara berurutan.</p>
+
+            <h3>Jenis-Jenis Recount Text</h3>
+            <ul>
+                <li><strong>Personal Recount</strong> — Menceritakan pengalaman pribadi penulis. Contoh: "My Experience in Class Meeting Sports Event".</li>
+                <li><strong>Factual Recount</strong> — Melaporkan fakta tentang peristiwa nyata. Contoh: "The History of Olympic Games 2022".</li>
+                <li><strong>Imaginative Recount</strong> — Menceritakan pengalaman imajiner seolah-olah benar terjadi. Contoh: "If I Were a Football Player in World Cup".</li>
+                <li><strong>Biographical Recount</strong> — Menceritakan kehidupan seorang tokoh. Contoh: "The Life of Cristiano Ronaldo".</li>
+            </ul>
+        </div>
+
+        <!-- C. Struktur Generik -->
+        <div class="section-block">
+            <h2>C. Struktur Generik (Generic Structure)</h2>
+            <p>Recount text memiliki tiga bagian utama yang harus dipahami oleh setiap <strong>siswa</strong>:</p>
+            
+            <h3>1. Orientation (Orientasi)</h3>
+            <p>Paragraf pembuka yang memperkenalkan <strong>siapa, kapan, dan di mana</strong> peristiwa terjadi. Bagian ini memberikan konteks awal agar pembaca memahami latar belakang cerita.</p>
+            <p><em>Contoh:</em> "Last month, my school held a class meeting sports event. It took place in the school field from Monday to Wednesday."</p>
+            
+            <h3>2. Events (Peristiwa)</h3>
+            <p>Bagian inti yang menceritakan urutan kejadian secara kronologis. Setiap peristiwa dijelaskan secara berurutan menggunakan <strong>temporal connectives</strong> (first, then, after that, finally).</p>
+            <p><em>Contoh:</em> "First, we had the opening ceremony. Then, the football match between class X A and X B started. After that, I participated in the running race..."</p>
+            
+            <h3>3. Reorientation (Reorientasi)</h3>
+            <p>Paragraf penutup yang berisi kesimpulan, kesan pribadi, atau refleksi penulis terhadap peristiwa yang diceritakan. Bagian ini bersifat opsional namun sering digunakan.</p>
+            <p><em>Contoh:</em> "It was an unforgettable experience. I felt happy and proud because my class won the championship. I hope the event will be held again next year."</p>
+        </div>
+
+        <!-- D. Ciri Kebahasaan -->
+        <div class="section-block">
+            <h2>D. Ciri Kebahasaan (Language Features)</h2>
+            <ul>
+                <li><strong>Simple Past Tense</strong> — digunakan karena menceritakan kejadian di masa lalu. Contoh: <em>"We <u>played</u> football", "She <u>won</u> the race"</em>.</li>
+                <li><strong>Temporal Connectives</strong> — kata penghubung waktu untuk mengurutkan peristiwa. Contoh: <em>first, then, after that, next, finally, later</em>.</li>
+                <li><strong>Adverb of Time</strong> — keterangan waktu yang menunjukkan kapan peristiwa terjadi. Contoh: <em>yesterday, last week, two days ago, in 2022</em>.</li>
+                <li><strong>Adverb of Place</strong> — keterangan tempat. Contoh: <em>at the school field, in the stadium, on the court</em>.</li>
+                <li><strong>Action Verbs</strong> — kata kerja yang menunjukkan aktivitas. Contoh: <em>played, ran, jumped, scored, cheered</em>.</li>
+                <li><strong>Chronological Order</strong> — peristiwa disusun secara berurutan sesuai waktu terjadinya.</li>
+            </ul>
+        </div>
+
+        <!-- E. Contoh Teks -->
+        <div class="section-block">
+            <h2>E. Contoh Teks: Sports and Events</h2>
+            
+            <div class="example-box">
+                <h4>My Experience in Class Meeting Sports Event</h4>
+                <span class="structure-tag">[Orientation]</span>
+                <p>Last month, MAS Ponpes Diniyah V Jurai held a class meeting sports event. The event took place in the school field from Monday to Wednesday, November 10-12, 2025. All students from class X to XII participated enthusiastically in various sports competitions.</p>
+                <br>
+                <span class="structure-tag">[Events]</span>
+                <p>First, the event started with an opening ceremony led by the headmaster. Then, the football match between class X A and X B began. I was one of the players in class X A. We trained hard for two weeks before the competition. During the match, we played with full spirit and teamwork. After that, I participated in the 100-meter running race. I felt nervous but determined to win. Finally, on the last day, the badminton doubles match was held, and my friend Ahmad won the first prize.</p>
+                <br>
+                <span class="structure-tag">[Reorientation]</span>
+                <p>It was an unforgettable experience for me. I learned the value of teamwork, discipline, and sportsmanship. Although my class did not win all competitions, we felt happy because we had tried our best. I hope the school will organize similar events in the future.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>The History of the Olympic Games</h4>
+                <span class="structure-tag">[Orientation]</span>
+                <p>The Olympic Games is the world's greatest sports event. It originated in ancient Greece around 776 BC in Olympia, where a religious and athletic festival was held to honor Zeus, the king of Greek gods.</p>
+                <br>
+                <span class="structure-tag">[Events]</span>
+                <p>First, the ancient Olympics featured only one event — a foot race. Then, more sports were added over time, such as wrestling, boxing, and chariot racing. After the Roman Empire conquered Greece, the games were abolished in 393 AD. Centuries later, in 1896, a Frenchman named Pierre de Coubertin revived the modern Olympic Games in Athens, Greece. Since then, the Olympics have been held every four years in different countries around the world.</p>
+                <br>
+                <span class="structure-tag">[Reorientation]</span>
+                <p>Today, the Olympic Games have become a symbol of international unity, peace, and athletic excellence. Athletes from more than 200 countries compete to achieve their dreams and bring glory to their nations.</p>
+            </div>
+        </div>
+
+        <!-- F. Tantangan -->
+        <div class="section-block">
+            <h2>F. Tantangan dalam Menulis Recount Text</h2>
+            <p>Dalam praktiknya, <strong>siswa</strong> sering menghadapi beberapa tantangan saat menyusun recount text:</p>
+            <ol>
+                <li><strong>Penguasaan Simple Past Tense</strong> — <strong>siswa</strong> sering keliru menggunakan verb-2 (bentuk lampau), misalnya menulis <em>"I go"</em> seharusnya <em>"I went"</em>.</li>
+                <li><strong>Penggunaan Temporal Connectives</strong> — kesulitan menyusun urutan peristiwa secara logis dengan kata penghubung yang tepat.</li>
+                <li><strong>Struktur Teks</strong> — kesulitan membedakan bagian Orientation, Events, dan Reorientation.</li>
+                <li><strong>Kekayaan Detail</strong> — cerita cenderung terlalu singkat tanpa detail yang menarik.</li>
+                <li><strong>Koherensi Antarparagraf</strong> — alur cerita kurang terstruktur sehingga pembaca sulit mengikuti urutan peristiwa.</li>
+                <li><strong>Perbedaan dengan Narrative Text</strong> — <strong>siswa</strong> sering mencampuradukkan recount (faktual) dengan narrative (ada konflik).</li>
+            </ol>
+            <p>Solusinya adalah dengan memperbanyak membaca contoh teks, membuat kerangka cerita (outline) sebelum menulis, dan berlatih menggunakan Simple Past Tense secara rutin.</p>
+        </div>
+
+        <!-- G. Relevansi -->
+        <div class="section-block">
+            <h2>G. Relevansi untuk Siswa MAS Ponpes Diniyah V Jurai</h2>
+            <p>Pembelajaran recount text di <strong>MAS Ponpes Diniyah V Jurai Sungai Pua</strong> memiliki kekhasan:</p>
+            <ul>
+                <li><strong>Kontekstualisasi Pengalaman Pesantren</strong> — <strong>siswa</strong> dapat menceritakan pengalaman pribadi seperti class meeting, lomba antar-asrama, atau kegiatan olahraga di lingkungan pesantren.</li>
+                <li><strong>Penguatan Literasi</strong> — Menulis recount text melatih kemampuan literasi naratif dan berpikir kronologis yang menjadi kompetensi abad 21.</li>
+                <li><strong>Nilai Karakter</strong> — Melalui recount text, <strong>siswa</strong> merefleksikan pengalaman dan mengambil pelajaran berharga tentang sportivitas, kerja keras, dan ukhuwah.</li>
+                <li><strong>Persiapan Ujian</strong> — Materi ini menjadi fondasi penting untuk UTS (Bab 3) dan US (Bab 6).</li>
+                <li><strong>Dokumentasi Sejarah Sekolah</strong> — <strong>siswa</strong> dapat menulis recount text tentang event olahraga sekolah sebagai dokumentasi sejarah pesantren.</li>
+            </ul>
+        </div>
+
+        <!-- Poin Penting Ujian -->
+        <div class="section-block">
+            <div class="important-box">
+                <h3><i class="fas fa-star gold-text"></i> Poin Penting untuk Ujian</h3>
+                <ul>
+                    <li>Pahami perbedaan antara recount text dengan descriptive text dan narrative text.</li>
+                    <li>Kuasai tiga struktur generik: <strong>Orientation, Events, Reorientation</strong>.</li>
+                    <li>Hafalkan ciri kebahasaan: Simple Past Tense, Temporal Connectives, Adverb of Time/Place, Action Verbs.</li>
+                    <li>Mampu mengidentifikasi jenis recount text (personal, factual, imaginative, biographical).</li>
+                    <li>Siapkan contoh konkret recount text tentang event olahraga (Class Meeting, Olympic Games, dll).</li>
+                    <li>Latihan menyusun recount text minimal 3 paragraf secara mandiri dengan struktur lengkap.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tabel Perbandingan -->
+        <div class="section-block">
+            <h2>Perbandingan Jenis Teks</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Descriptive Text (Bab 1)</th>
+                            <th>Recount Text (Bab 2)</th>
+                            <th>Procedure Text (Bab 4 & 5)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tujuan Komunikatif</strong></td>
+                            <td>Mendeskripsikan orang/tempat/benda tertentu secara spesifik.</td>
+                            <td>Menceritakan kembali pengalaman/peristiwa masa lalu secara kronologis.</td>
+                            <td>Menjelaskan cara membuat/melakukan sesuatu melalui langkah-langkah.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Struktur Generik</strong></td>
+                            <td>1. Identification<br>2. Description</td>
+                            <td>1. Orientation<br>2. Events<br>3. Reorientation</td>
+                            <td>1. Goal<br>2. Materials<br>3. Steps</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ciri Kebahasaan</strong></td>
+                            <td>Simple Present Tense, Specific Noun, Adjective, Action Verb</td>
+                            <td>Simple Past Tense, Temporal Connectives, Adverb of Time/Place, Chronological Order</td>
+                            <td>Imperative Sentence, Action Verbs, Adverb of Manner, Connectives of Sequence</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fokus Waktu</strong></td>
+                            <td>Fakta umum (sekarang)</td>
+                            <td>Masa lalu</td>
+                            <td>Langkah-langkah (netral)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contoh Topik</strong></td>
+                            <td>Profil Lionel Messi, Susi Susanti</td>
+                            <td>Pengalaman Class Meeting, Sejarah Olimpiade</td>
+                            <td>Cara melakukan pemanasan, Cara membuat Wedang Jahe</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="chapter-nav">
+            <a href="1.html" class="btn btn-outline">← Bab Sebelumnya (Descriptive Text)</a>
+            <a href="uji-formatif-2.html" class="btn btn-primary">📝 Uji Formatif Bab 2</a>
+            <a href="3.html" class="btn btn-outline">Bab Selanjutnya (UTS) →</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-brand">ENGLISH X</div>
+                <p>Buku daras untuk <strong>siswa</strong> kelas X. Teori, praktik, dan aplikasi pembelajaran bahasa Inggris dengan pendekatan modern dan berbasis karakter.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#about">Tentang Buku</a>
+                <a href="index.html#chapters">Daftar Bab</a>
+                <a href="index.html#references">Referensi</a>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak</h4>
+                <p><strong>SRI MULYANI, S.Pd,Gr</strong></p>
+                <p>MAS Ponpes Diniyah V Jurai Sungai Pua</p>
+                <a href="mailto:srimulyanispd85@gmail.com">srimulyanispd85@gmail.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 SRI MULYANI, S.Pd,Gr. Hak cipta dilindungi.<br>
+            Didesain dengan standar Modern-Stylish-Luxury.
+        </div>
+    </footer>
+
+</body>
+</html>

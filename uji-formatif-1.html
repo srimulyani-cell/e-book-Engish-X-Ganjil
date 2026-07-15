@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 1 - Great Athletes | ENGLISH X Ganjil</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- jsPDF for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        :root {
+            --color-bg: #0A0A0C;
+            --color-surface: #141419;
+            --color-gold: #D4AF37;
+            --color-gold-light: #F4E4A6;
+            --color-text: #F5F5F0;
+            --color-text-muted: #A0A0A0;
+            --font-main: 'Times New Roman', Times, serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-main);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 4px; }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            color: var(--color-gold-light);
+            letter-spacing: 0.5px;
+        }
+
+        .gold-text { color: var(--color-gold); }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: var(--font-main);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--color-gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--color-surface);
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            font-size: 0.95rem;
+        }
+
+        .breadcrumb a {
+            color: var(--color-gold);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover { color: var(--color-gold-light); }
+
+        .breadcrumb span { color: var(--color-text-muted); margin: 0 0.5rem; }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 5%;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .hero .icon-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid var(--color-gold);
+            border-radius: 50%;
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .info-pills {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .pill {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--color-gold);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        /* Section Block */
+        .section-block {
+            background: var(--color-surface);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-block h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--color-gold);
+            border-bottom: 2px solid var(--color-gold);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-block .section-desc {
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .warning-box {
+            background: rgba(212, 175, 55, 0.08);
+            border-left: 4px solid var(--color-gold);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            color: var(--color-gold-light);
+            font-size: 0.95rem;
+        }
+
+        .warning-box i { margin-right: 0.5rem; }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--color-gold-light);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: var(--color-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+            color: var(--color-text);
+            font-family: var(--font-main);
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Question */
+        .question-block {
+            background: var(--color-bg);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .question-number {
+            background: var(--color-gold);
+            color: var(--color-bg);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .question-title {
+            color: var(--color-text);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .question-text {
+            color: var(--color-text);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .options label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            background: var(--color-surface);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--color-text-muted);
+        }
+
+        .options label:hover {
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--color-text);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--color-gold);
+            width: 18px;
+            height: 18px;
+            margin-top: 0.3rem;
+            flex-shrink: 0;
+        }
+
+        .options label.selected {
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--color-text);
+        }
+
+        /* Result Box */
+        #result-box {
+            display: none;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.03) 100%);
+            border: 2px solid var(--color-gold);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        #result-box h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-gold);
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .score-card {
+            background: var(--color-bg);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .score-card .label {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .score-card .value {
+            font-size: 2rem;
+            color: var(--color-gold);
+            font-weight: 700;
+        }
+
+        .score-card.final {
+            background: var(--color-gold);
+            border-color: var(--color-gold);
+        }
+
+        .score-card.final .label,
+        .score-card.final .value {
+            color: var(--color-bg);
+        }
+
+        .feedback-message {
+            background: var(--color-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: var(--color-text);
+            font-size: 1.1rem;
+            font-style: italic;
+            border-left: 4px solid var(--color-gold);
+            text-align: left;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-main);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-gold) 0%, #B8941F 100%);
+            color: var(--color-bg);
+            box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-gold);
+            border: 1px solid var(--color-gold);
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Chapter Navigation */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .chapter-nav a { flex: 1; min-width: 200px; }
+
+        /* Footer */
+        footer {
+            background: var(--color-surface);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--color-gold);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.6rem;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover { color: var(--color-gold); }
+
+        .footer-brand {
+            font-family: var(--font-main);
+            font-size: 1.8rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .section-block { padding: 1.5rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav>
+        <a href="index.html" class="logo">ENGLISH X</a>
+        <ul class="nav-links">
+            <li><a href="index.html">🏠 Beranda</a></li>
+            <li><a href="index.html#chapters">📖 Daftar Bab</a></li>
+            <li><a href="index.html#about">✍️ Penulis</a></li>
+        </ul>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">ENGLISH X Ganjil</a>
+        <span>/</span>
+        <a href="index.html#chapters">Daftar Bab</a>
+        <span>/</span>
+        <a href="1.html">Materi Bab 1</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="icon-badge">📋</div>
+        <h1>Uji Formatif Bab 1</h1>
+        <p class="subtitle">Great Athletes — Descriptive Text</p>
+        <div class="info-pills">
+            <span class="pill">📋 Bagian A: Pilihan Ganda (10 soal, skor 10/soal)</span>
+            <span class="pill">✍️ Bagian B: Essay (5 soal, skor 20/soal)</span>
+        </div>
+        <p style="color: var(--color-text-muted); margin-top: 1.5rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+            Materi: Pengertian descriptive text, struktur generik (identification & description), ciri kebahasaan, dan penerapannya dalam mendeskripsikan tokoh atlet inspiratif.
+        </p>
+        <p style="color: var(--color-gold); margin-top: 0.5rem; font-weight: 700;">
+            Waktu: Tidak terbatas | Total Skor: 200 poin
+        </p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Data Siswa -->
+        <div class="section-block">
+            <h2>📋 Data Siswa</h2>
+            <form id="studentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">Nama Lengkap <span style="color: #F44336;">*</span></label>
+                        <input type="text" id="studentName" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentNIS">NIS <span style="color: #F44336;">*</span></label>
+                        <input type="text" id="studentNIS" placeholder="Masukkan NIS Anda" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examDate">📅 Tanggal Ujian</label>
+                        <input type="date" id="examDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentClass">Kelas <span style="color: #F44336;">*</span></label>
+                        <input type="text" id="studentClass" placeholder="Contoh: X IPA 1" required>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- BAGIAN A: Pilihan Ganda -->
+        <div class="section-block">
+            <h2>📋 Bagian A – Pilihan Ganda</h2>
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                Lengkapi semua 10 soal pilihan ganda! Setiap soal bernilai <strong>10 poin</strong>.
+            </div>
+
+            <form id="mcqForm">
+                <!-- Soal 1 -->
+                <div class="question-block" data-correct="b">
+                    <div class="question-header">
+                        <div class="question-number">1</div>
+                        <div class="question-title">Soal 1</div>
+                    </div>
+                    <p class="question-text">What is the communicative purpose of a descriptive text?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> a) To retell past events for entertainment</label>
+                        <label><input type="radio" name="q1" value="b"> b) To describe a particular person, place, or thing specifically</label>
+                        <label><input type="radio" name="q1" value="c"> c) To explain how to make something step by step</label>
+                        <label><input type="radio" name="q1" value="d"> d) To persuade readers to do something</label>
+                    </div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="question-block" data-correct="c">
+                    <div class="question-header">
+                        <div class="question-number">2</div>
+                        <div class="question-title">Soal 2</div>
+                    </div>
+                    <p class="question-text">Which tense is predominantly used in descriptive text?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> a) Simple Past Tense</label>
+                        <label><input type="radio" name="q2" value="b"> b) Present Continuous Tense</label>
+                        <label><input type="radio" name="q2" value="c"> c) Simple Present Tense</label>
+                        <label><input type="radio" name="q2" value="d"> d) Present Perfect Tense</label>
+                    </div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="question-block" data-correct="d">
+                    <div class="question-header">
+                        <div class="question-number">3</div>
+                        <div class="question-title">Soal 3</div>
+                    </div>
+                    <p class="question-text">The first paragraph of a descriptive text that introduces the specific subject is called...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> a) Orientation</label>
+                        <label><input type="radio" name="q3" value="b"> b) Complication</label>
+                        <label><input type="radio" name="q3" value="c"> c) Resolution</label>
+                        <label><input type="radio" name="q3" value="d"> d) Identification</label>
+                    </div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="question-block" data-correct="a">
+                    <div class="question-header">
+                        <div class="question-number">4</div>
+                        <div class="question-title">Soal 4</div>
+                    </div>
+                    <p class="question-text">"She is known for her incredible agility and speed." The word "incredible" is an example of...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> a) Adjective</label>
+                        <label><input type="radio" name="q4" value="b"> b) Adverb of time</label>
+                        <label><input type="radio" name="q4" value="c"> c) Conjunction</label>
+                        <label><input type="radio" name="q4" value="d"> d) Pronoun</label>
+                    </div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="question-block" data-correct="b">
+                    <div class="question-header">
+                        <div class="question-number">5</div>
+                        <div class="question-title">Soal 5</div>
+                    </div>
+                    <p class="question-text">Based on the example text, what made Susi Susanti a legendary figure in Indonesia?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> a) She was the tallest badminton player in the world</label>
+                        <label><input type="radio" name="q5" value="b"> b) She won the first Olympic gold medal for Indonesia</label>
+                        <label><input type="radio" name="q5" value="c"> c) She invented a new badminton racket</label>
+                        <label><input type="radio" name="q5" value="d"> d) She coached the national team to win the World Cup</label>
+                    </div>
+                </div>
+
+                <!-- Soal 6 -->
+                <div class="question-block" data-correct="c">
+                    <div class="question-header">
+                        <div class="question-number">6</div>
+                        <div class="question-title">Soal 6</div>
+                    </div>
+                    <p class="question-text">Which of the following is NOT a language feature of descriptive text?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a"> a) Using adjectives to describe the subject</label>
+                        <label><input type="radio" name="q6" value="b"> b) Using specific nouns to identify the subject</label>
+                        <label><input type="radio" name="q6" value="c"> c) Using temporal connectives like "then" and "after that"</label>
+                        <label><input type="radio" name="q6" value="d"> d) Using simple present tense</label>
+                    </div>
+                </div>
+
+                <!-- Soal 7 -->
+                <div class="question-block" data-correct="a">
+                    <div class="question-header">
+                        <div class="question-number">7</div>
+                        <div class="question-title">Soal 7</div>
+                    </div>
+                    <p class="question-text">"Lionel Messi is an Argentine professional footballer." The word "Argentine" indicates...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a"> a) His nationality</label>
+                        <label><input type="radio" name="q7" value="b"> b) His height</label>
+                        <label><input type="radio" name="q7" value="c"> c) His personality</label>
+                        <label><input type="radio" name="q7" value="d"> d) His achievement</label>
+                    </div>
+                </div>
+
+                <!-- Soal 8 -->
+                <div class="question-block" data-correct="d">
+                    <div class="question-header">
+                        <div class="question-number">8</div>
+                        <div class="question-title">Soal 8</div>
+                    </div>
+                    <p class="question-text">The second part of descriptive text that describes the subject in detail is called...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a"> a) Orientation</label>
+                        <label><input type="radio" name="q8" value="b"> b) Events</label>
+                        <label><input type="radio" name="q8" value="c"> c) Steps</label>
+                        <label><input type="radio" name="q8" value="d"> d) Description</label>
+                    </div>
+                </div>
+
+                <!-- Soal 9 -->
+                <div class="question-block" data-correct="b">
+                    <div class="question-header">
+                        <div class="question-number">9</div>
+                        <div class="question-title">Soal 9</div>
+                    </div>
+                    <p class="question-text">Which of the following athletes is mentioned in the example text as an Indonesian badminton legend?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a"> a) Lionel Messi</label>
+                        <label><input type="radio" name="q9" value="b"> b) Susi Susanti</label>
+                        <label><input type="radio" name="q9" value="c"> c) Cristiano Ronaldo</label>
+                        <label><input type="radio" name="q9" value="d"> d) Michael Jordan</label>
+                    </div>
+                </div>
+
+                <!-- Soal 10 -->
+                <div class="question-block" data-correct="c">
+                    <div class="question-header">
+                        <div class="question-number">10</div>
+                        <div class="question-title">Soal 10</div>
+                    </div>
+                    <p class="question-text">"He runs like the wind." This sentence uses...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a"> a) Simple Past Tense</label>
+                        <label><input type="radio" name="q10" value="b"> b) Imperative sentence</label>
+                        <label><input type="radio" name="q10" value="c"> c) Figurative language (simile)</label>
+                        <label><input type="radio" name="q10" value="d"> d) Temporal connective</label>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- BAGIAN B: Essay -->
+        <div class="section-block">
+            <h2>✍️ Bagian B – Essay</h2>
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                Isi <strong>Nama Lengkap</strong> dan <strong>NIS</strong> terlebih dahulu! Setiap soal essay bernilai <strong>20 poin</strong>.
+            </div>
+
+            <form id="essayForm">
+                <!-- Essay 1 -->
+                <div class="question-block">
+                    <div class="question-header">
+                        <div class="question-number">1</div>
+                        <div class="question-title">Soal Essay 1</div>
+                    </div>
+                    <p class="question-text">Explain the definition of descriptive text and mention its two generic structures!</p>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <textarea name="essay1" placeholder="Tulis jawaban Anda di sini..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Essay 2 -->
+                <div class="question-block">
+                    <div class="question-header">
+                        <div class="question-number">2</div>
+                        <div class="question-title">Soal Essay 2</div>
+                    </div>
+                    <p class="question-text">Mention and explain the four language features of descriptive text, along with examples related to athletes!</p>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <textarea name="essay2" placeholder="Tulis jawaban Anda di sini..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Essay 3 -->
+                <div class="question-block">
+                    <div class="question-header">
+                        <div class="question-number">3</div>
+                        <div class="question-title">Soal Essay 3</div>
+                    </div>
+                    <p class="question-text">Write a short descriptive text (minimum 2 paragraphs) about your favorite athlete, including Identification and Description parts!</p>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <textarea name="essay3" placeholder="Tulis jawaban Anda di sini..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Essay 4 -->
+                <div class="question-block">
+                    <div class="question-header">
+                        <div class="question-number">4</div>
+                        <div class="question-title">Soal Essay 4</div>
+                    </div>
+                    <p class="question-text">What is the difference between descriptive text and recount text? Explain with examples!</p>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <textarea name="essay4" placeholder="Tulis jawaban Anda di sini..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Essay 5 -->
+                <div class="question-block">
+                    <div class="question-header">
+                        <div class="question-number">5</div>
+                        <div class="question-title">Soal Essay 5</div>
+                    </div>
+                    <p class="question-text">Explain the challenges that students often face when writing descriptive text, and suggest how to overcome them!</p>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <textarea name="essay5" placeholder="Tulis jawaban Anda di sini..." required></textarea>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-submit" onclick="submitAll()">
+                    <i class="fas fa-paper-plane"></i> Kirim Jawaban & Lihat Hasil
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Box -->
+        <div id="result-box">
+            <h3>📊 Hasil Uji Formatif</h3>
+            <p style="color: var(--color-text-muted); margin-bottom: 1rem;">Terima kasih telah menyelesaikan uji formatif ini!</p>
+            <p id="result-identity" style="color: var(--color-gold-light); font-size: 1.1rem; margin-bottom: 1.5rem;"></p>
+
+            <div class="score-grid">
+                <div class="score-card">
+                    <div class="label">Skor Pilihan Ganda</div>
+                    <div class="value"><span id="mcq-score">0</span>/100</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">Skor Essay</div>
+                    <div class="value"><span id="essay-score">0</span>/100</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">Skor Total</div>
+                    <div class="value"><span id="total-score">0</span>/200</div>
+                </div>
+                <div class="score-card final">
+                    <div class="label">Nilai Akhir</div>
+                    <div class="value"><span id="final-grade">0</span></div>
+                </div>
+            </div>
+
+            <div class="feedback-message" id="feedback-message"></div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="downloadPDF()">
+                    <i class="fas fa-file-pdf"></i> Unduh PDF Lengkap
+                </button>
+                <button class="btn btn-outline" onclick="downloadScoreOnly()">
+                    <i class="fas fa-download"></i> Unduh Skor Saja
+                </button>
+                <button class="btn btn-outline" onclick="sendEmail()">
+                    <i class="fas fa-envelope"></i> Kirim Email Guru
+                </button>
+                <button class="btn btn-outline" onclick="resetQuiz()">
+                    <i class="fas fa-redo"></i> Mulai Ulang
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="chapter-nav">
+            <a href="index.html" class="btn btn-outline">🏠 Kembali ke Beranda</a>
+            <a href="1.html" class="btn btn-outline">📖 Kembali ke Materi Bab 1</a>
+            <a href="2.html" class="btn btn-primary">Lanjut ke Materi Bab 2 →</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-brand">ENGLISH X</div>
+                <p>Buku daras untuk <strong>siswa</strong> kelas X. Teori, praktik, dan aplikasi pembelajaran bahasa Inggris dengan pendekatan modern dan berbasis karakter.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#about">Tentang Buku</a>
+                <a href="index.html#chapters">Daftar Bab</a>
+                <a href="index.html#references">Referensi</a>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak</h4>
+                <p><strong>SRI MULYANI, S.Pd,Gr</strong></p>
+                <p>MAS Ponpes Diniyah V Jurai Sungai Pua</p>
+                <a href="mailto:srimulyanispd85@gmail.com">srimulyanispd85@gmail.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 SRI MULYANI, S.Pd,Gr. Hak cipta dilindungi.<br>
+            Didesain dengan standar Modern-Stylish-Luxury.
+        </div>
+    </footer>
+
+    <script>
+        // Set default date to today
+        document.getElementById('examDate').valueAsDate = new Date();
+
+        // Highlight selected option
+        document.querySelectorAll('.options input[type="radio"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const name = this.name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+                    radio.parentElement.classList.remove('selected');
+                });
+                this.parentElement.classList.add('selected');
+            });
+        });
+
+        let mcqScore = 0;
+        let essayScore = 0;
+        let totalScore = 0;
+        let finalGrade = 0;
+        let studentData = {};
+
+        function submitAll() {
+            // Validate student data
+            const name = document.getElementById('studentName').value.trim();
+            const nis = document.getElementById('studentNIS').value.trim();
+            const kelas = document.getElementById('studentClass').value.trim();
+            const examDate = document.getElementById('examDate').value;
+
+            if (!name || !nis || !kelas) {
+                alert("Harap lengkapi Nama Siswa, NIS, dan Kelas terlebih dahulu!");
+                document.getElementById('studentForm').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            // Validate MCQ
+            const mcqBlocks = document.querySelectorAll('#mcqForm .question-block');
+            let allMCQAnswered = true;
+            mcqScore = 0;
+
+            mcqBlocks.forEach((block, index) => {
+                const questionNum = index + 1;
+                const selectedOption = document.querySelector(`input[name="q${questionNum}"]:checked`);
+                const correctAnswer = block.getAttribute('data-correct');
+
+                // Reset previous styling
+                block.querySelectorAll('label').forEach(label => {
+                    label.classList.remove('correct-answer', 'wrong-answer');
+                    label.style.background = '';
+                    label.style.borderColor = '';
+                });
+
+                if (!selectedOption) {
+                    allMCQAnswered = false;
+                } else {
+                    if (selectedOption.value === correctAnswer) {
+                        mcqScore += 10;
+                        selectedOption.parentElement.style.background = 'rgba(76, 175, 80, 0.15)';
+                        selectedOption.parentElement.style.borderColor = '#4CAF50';
+                    } else {
+                        selectedOption.parentElement.style.background = 'rgba(244, 67, 54, 0.15)';
+                        selectedOption.parentElement.style.borderColor = '#F44336';
+                        // Highlight correct answer
+                        const correctLabel = block.querySelector(`input[value="${correctAnswer}"]`).parentElement;
+                        correctLabel.style.background = 'rgba(76, 175, 80, 0.15)';
+                        correctLabel.style.borderColor = '#4CAF50';
+                    }
+                }
+            });
+
+            if (!allMCQAnswered) {
+                alert("Mohon jawab semua 10 soal pilihan ganda sebelum mengirim!");
+                return;
+            }
+
+            // Validate Essay
+            const essayBlocks = document.querySelectorAll('#essayForm .question-block');
+            let allEssayAnswered = true;
+            essayScore = 0;
+
+            essayBlocks.forEach((block, index) => {
+                const textarea = block.querySelector('textarea');
+                if (!textarea.value.trim()) {
+                    allEssayAnswered = false;
+                } else {
+                    // Auto-scoring for essay based on length and keywords
+                    const answer = textarea.value.trim().toLowerCase();
+                    let points = 0;
+                    
+                    // Basic scoring: length + keyword presence
+                    if (answer.length > 100) points += 10;
+                    else if (answer.length > 50) points += 7;
+                    else if (answer.length > 20) points += 4;
+                    else points += 2;
+
+                    // Keyword bonuses per question
+                    const keywords = [
+                        ['describe', 'identification', 'description', 'particular', 'specific'],
+                        ['adjective', 'present tense', 'specific noun', 'action verb', 'language feature'],
+                        ['identification', 'description', 'athlete', 'physical', 'achievement'],
+                        ['descriptive', 'recount', 'past', 'present', 'experience', 'describe'],
+                        ['vocabulary', 'tense', 'structure', 'challenge', 'practice', 'read']
+                    ];
+
+                    const qKeywords = keywords[index];
+                    let keywordCount = 0;
+                    qKeywords.forEach(kw => {
+                        if (answer.includes(kw)) keywordCount++;
+                    });
+                    
+                    points += Math.min(keywordCount * 2, 10);
+                    essayScore += Math.min(points, 20);
+                }
+            });
+
+            if (!allEssayAnswered) {
+                alert("Mohon isi semua 5 soal essay sebelum mengirim!");
+                return;
+            }
+
+            // Calculate total
+            totalScore = mcqScore + essayScore;
+            finalGrade = Math.round(totalScore); // Scale 0-200
+
+            // Store student data
+            studentData = {
+                name: name,
+                nis: nis,
+                kelas: kelas,
+                examDate: examDate,
+                mcqScore: mcqScore,
+                essayScore: essayScore,
+                totalScore: totalScore,
+                finalGrade: finalGrade
+            };
+
+            // Display result
+            document.getElementById('result-identity').innerHTML = 
+                `<strong>Siswa:</strong> ${name} | <strong>NIS:</strong> ${nis} | <strong>Kelas:</strong> ${kelas} | <strong>Tanggal:</strong> ${examDate}`;
+            document.getElementById('mcq-score').textContent = mcqScore;
+            document.getElementById('essay-score').textContent = essayScore;
+            document.getElementById('total-score').textContent = totalScore;
+            document.getElementById('final-grade').textContent = finalGrade;
+
+            // Feedback message
+            const feedback = document.getElementById('feedback-message');
+            if (finalGrade >= 180) {
+                feedback.textContent = "🌟 Masya Allah, luar biasa! Pemahaman Anda tentang Descriptive Text sangat sempurna. Pertahankan prestasi ini!";
+            } else if (finalGrade >= 150) {
+                feedback.textContent = "👏 Bagus sekali! Anda telah memahami konsep dasar descriptive text dengan sangat baik.";
+            } else if (finalGrade >= 120) {
+                feedback.textContent = "👍 Cukup baik. Silakan pelajari kembali bagian struktur generik dan ciri kebahasaan untuk meningkatkan pemahaman.";
+            } else if (finalGrade >= 100) {
+                feedback.textContent = "📚 Perlu perbaikan. Silakan baca ulang materi Bab 1 dan coba lagi uji formatif ini.";
+            } else {
+                feedback.textContent = "💪 Jangan menyerah! Silakan konsultasikan dengan guru dan pelajari kembali materi secara bertahap.";
+            }
+
+            // Show result box
+            document.getElementById('result-box').style.display = 'block';
+            document.getElementById('result-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Disable forms
+            document.querySelectorAll('#mcqForm input, #essayForm textarea').forEach(input => input.disabled = true);
+        }
+
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Header
+            doc.setFontSize(16);
+            doc.setTextColor(212, 175, 55);
+            doc.text('HASIL UJI FORMATIF', 105, 20, { align: 'center' });
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text('Bab 1: Great Athletes (Descriptive Text)', 105, 30, { align: 'center' });
+            doc.text('ENGLISH X Ganjil', 105, 38, { align: 'center' });
+
+            // Student Info
+            doc.setFontSize(11);
+            doc.text(`Nama Siswa    : ${studentData.name}`, 20, 55);
+            doc.text(`NIS           : ${studentData.nis}`, 20, 63);
+            doc.text(`Kelas         : ${studentData.kelas}`, 20, 71);
+            doc.text(`Tanggal Ujian : ${studentData.examDate}`, 20, 79);
+
+            // Scores
+            doc.setDrawColor(212, 175, 55);
+            doc.line(20, 85, 190, 85);
+            
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'bold');
+            doc.text('HASIL PENILAIAN', 105, 95, { align: 'center' });
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(11);
+
+            doc.text(`Skor Pilihan Ganda : ${studentData.mcqScore} / 100`, 20, 110);
+            doc.text(`Skor Essay         : ${studentData.essayScore} / 100`, 20, 120);
+            doc.text(`Skor Total         : ${studentData.totalScore} / 200`, 20, 130);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text(`NILAI AKHIR        : ${studentData.finalGrade}`, 20, 145);
+            doc.setFont(undefined, 'normal');
+
+            // Essay Answers
+            doc.addPage();
+            doc.setFontSize(14);
+            doc.setTextColor(212, 175, 55);
+            doc.text('JAWABAN ESSAY', 105, 20, { align: 'center' });
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(11);
+
+            const essayBlocks = document.querySelectorAll('#essayForm .question-block');
+            let yPos = 35;
+            essayBlocks.forEach((block, index) => {
+                const question = block.querySelector('.question-text').textContent;
+                const answer = block.querySelector('textarea').value;
+                
+                if (yPos > 260) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                
+                doc.setFont(undefined, 'bold');
+                const splitQ = doc.splitTextToSize(`Soal ${index + 1}: ${question}`, 170);
+                doc.text(splitQ, 20, yPos);
+                yPos += splitQ.length * 5 + 3;
+                
+                doc.setFont(undefined, 'normal');
+                const splitA = doc.splitTextToSize(`Jawaban: ${answer}`, 170);
+                doc.text(splitA, 20, yPos);
+                yPos += splitA.length * 5 + 8;
+            });
+
+            // Footer
+            const pageCount = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFontSize(9);
+                doc.setTextColor(150, 150, 150);
+                doc.text(`© 2026 SRI MULYANI, S.Pd,Gr - MAS Ponpes Diniyah V Jurai Sungai Pua | Halaman ${i} dari ${pageCount}`, 105, 285, { align: 'center' });
+            }
+
+            doc.save(`Uji-Formatif-Bab1-${studentData.name.replace(/\s+/g, '_')}.pdf`);
+        }
+
+        function downloadScoreOnly() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            doc.setFontSize(16);
+            doc.setTextColor(212, 175, 55);
+            doc.text('SKOR UJI FORMATIF', 105, 20, { align: 'center' });
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text('Bab 1: Great Athletes (Descriptive Text)', 105, 30, { align: 'center' });
+
+            doc.setFontSize(11);
+            doc.text(`Nama Siswa    : ${studentData.name}`, 20, 55);
+            doc.text(`NIS           : ${studentData.nis}`, 20, 63);
+            doc.text(`Kelas         : ${studentData.kelas}`, 20, 71);
+            doc.text(`Tanggal Ujian : ${studentData.examDate}`, 20, 79);
+
+            doc.setDrawColor(212, 175, 55);
+            doc.line(20, 85, 190, 85);
+
+            doc.setFontSize(12);
+            doc.setFont(undefined, 'bold');
+            doc.text('RINGKASAN SKOR', 105, 95, { align: 'center' });
+            doc.setFont(undefined, 'normal');
+            doc.setFontSize(11);
+
+            doc.text(`Skor Pilihan Ganda : ${studentData.mcqScore} / 100`, 20, 110);
+            doc.text(`Skor Essay         : ${studentData.essayScore} / 100`, 20, 120);
+            doc.text(`Skor Total         : ${studentData.totalScore} / 200`, 20, 130);
+            
+            doc.setFont(undefined, 'bold');
+            doc.text(`NILAI AKHIR        : ${studentData.finalGrade}`, 20, 145);
+
+            doc.save(`Skor-UjiFormatif-Bab1-${studentData.name.replace(/\s+/g, '_')}.pdf`);
+        }
+
+        function sendEmail() {
+            const subject = encodeURIComponent(`Hasil Uji Formatif Bab 1 - ${studentData.name}`);
+            const body = encodeURIComponent(
+                `Yth. Ibu SRI MULYANI, S.Pd,Gr\n\n` +
+                `Berikut adalah hasil Uji Formatif Bab 1 (Great Athletes - Descriptive Text):\n\n` +
+                `Nama Siswa : ${studentData.name}\n` +
+                `NIS        : ${studentData.nis}\n` +
+                `Kelas      : ${studentData.kelas}\n` +
+                `Tanggal    : ${studentData.examDate}\n\n` +
+                `Skor Pilihan Ganda : ${studentData.mcqScore} / 100\n` +
+                `Skor Essay         : ${studentData.essayScore} / 100\n` +
+                `Skor Total         : ${studentData.totalScore} / 200\n` +
+                `Nilai Akhir        : ${studentData.finalGrade}\n\n` +
+                `Hormat saya,\n${studentData.name}`
+            );
+            window.location.href = `mailto:srimulyanispd85@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        function resetQuiz() {
+            if (!confirm('Apakah Anda yakin ingin mengulang uji formatif? Semua jawaban akan dihapus.')) return;
+            
+            document.getElementById('studentForm').reset();
+            document.getElementById('mcqForm').reset();
+            document.getElementById('essayForm').reset();
+            document.getElementById('examDate').valueAsDate = new Date();
+
+            document.querySelectorAll('#mcqForm input, #essayForm textarea').forEach(input => input.disabled = false);
+            document.querySelectorAll('.options label').forEach(label => {
+                label.classList.remove('selected');
+                label.style.background = '';
+                label.style.borderColor = '';
+            });
+
+            document.getElementById('result-box').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

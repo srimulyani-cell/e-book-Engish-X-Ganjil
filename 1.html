@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1 - Great Athletes (Descriptive Text) | ENGLISH X Ganjil</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-bg: #0A0A0C;
+            --color-surface: #141419;
+            --color-gold: #D4AF37;
+            --color-gold-light: #F4E4A6;
+            --color-text: #F5F5F0;
+            --color-text-muted: #A0A0A0;
+            --font-main: 'Times New Roman', Times, serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-main);
+            line-height: 1.8;
+            font-size: 1.15rem;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 4px; }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            color: var(--color-gold-light);
+            letter-spacing: 0.5px;
+        }
+
+        .gold-text { color: var(--color-gold); }
+
+        /* Top Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            background: rgba(10, 10, 12, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: var(--font-main);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--color-gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Hero Chapter Header */
+        .chapter-hero {
+            padding: 5rem 5% 3rem;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .chapter-hero .breadcrumb {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .chapter-hero .breadcrumb a {
+            color: var(--color-gold);
+            text-decoration: none;
+        }
+
+        .chapter-hero .chapter-label {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--color-gold);
+            padding: 0.4rem 1.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .chapter-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chapter-hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-main);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-gold) 0%, #B8941F 100%);
+            color: var(--color-bg);
+            box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-gold);
+            border: 1px solid var(--color-gold);
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-block {
+            background: var(--color-surface);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 8px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-block h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-gold);
+            border-bottom: 2px solid var(--color-gold);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .section-block h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--color-gold-light);
+        }
+
+        .section-block p {
+            color: var(--color-text-muted);
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .section-block ul, .section-block ol {
+            padding-left: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-block li {
+            color: var(--color-text-muted);
+            margin-bottom: 0.7rem;
+        }
+
+        .section-block strong {
+            color: var(--color-text);
+        }
+
+        /* Quote / Definition Box */
+        .definition-box {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 4px solid var(--color-gold);
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .definition-box p {
+            color: var(--color-text);
+            font-style: italic;
+            margin: 0;
+        }
+
+        .definition-box .source {
+            color: var(--color-gold);
+            font-style: normal;
+            font-weight: 700;
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Example Text Box */
+        .example-box {
+            background: var(--color-bg);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .example-box::before {
+            content: 'EXAMPLE TEXT';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--color-gold);
+            color: var(--color-bg);
+            padding: 0.2rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 4px;
+        }
+
+        .example-box h4 {
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .example-box p {
+            color: var(--color-text);
+            font-style: italic;
+        }
+
+        .example-box .structure-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--color-gold);
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--color-surface);
+            font-size: 1.05rem;
+            font-family: var(--font-main);
+        }
+
+        th {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--color-gold);
+            font-weight: 700;
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 2px solid var(--color-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--color-text-muted);
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+            color: var(--color-text);
+        }
+
+        /* Important Points Box */
+        .important-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .important-box h3 {
+            color: var(--color-gold);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Formative Test Styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--color-gold-light);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-bg);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+            color: var(--color-text);
+            font-family: var(--font-main);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .question-block:last-of-type { border-bottom: none; }
+
+        .question-text {
+            color: var(--color-text);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            background: var(--color-bg);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--color-text-muted);
+        }
+
+        .options label:hover {
+            border-color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .options input[type="radio"] {
+            accent-color: var(--color-gold);
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--color-gold) 0%, #B8941F 100%);
+            color: var(--color-bg);
+            padding: 1rem 2.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+            margin-top: 1rem;
+            font-family: var(--font-main);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.4);
+        }
+
+        #result-box {
+            display: none;
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid var(--color-gold);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        #result-box h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+
+        #result-box .score {
+            font-size: 3.5rem;
+            color: var(--color-gold);
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        #result-box .feedback {
+            color: var(--color-text);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .correct-answer {
+            color: #4CAF50 !important;
+            font-weight: bold;
+            background: rgba(76, 175, 80, 0.1) !important;
+        }
+
+        .wrong-answer {
+            color: #F44336 !important;
+            text-decoration: line-through;
+            background: rgba(244, 67, 54, 0.1) !important;
+        }
+
+        /* Chapter Navigation (Bottom) */
+        .chapter-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .chapter-nav a {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-surface);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--color-gold);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.6rem;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover { color: var(--color-gold); }
+
+        .footer-brand {
+            font-family: var(--font-main);
+            font-size: 1.8rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .chapter-hero h1 { font-size: 2rem; }
+            .section-block { padding: 1.5rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav>
+        <a href="index.html" class="logo">ENGLISH X</a>
+        <ul class="nav-links">
+            <li><a href="index.html">🏠 Beranda</a></li>
+            <li><a href="index.html#chapters">📖 Daftar Bab</a></li>
+            <li><a href="index.html#about">✍️ Penulis</a></li>
+        </ul>
+    </nav>
+
+    <!-- Chapter Hero -->
+    <section class="chapter-hero">
+        <div class="breadcrumb">
+            <a href="index.html">Pengembangan dan Inovasi Kurikulum</a> / 
+            <a href="index.html#chapters">Daftar Bab</a>
+        </div>
+        <span class="chapter-label">BAB 1</span>
+        <h1>Great Athletes</h1>
+        <p class="subtitle">Descriptive Text — Konsep dasar teks deskriptif, struktur generik, ciri kebahasaan, dan penerapannya dalam mendeskripsikan tokoh atlet inspiratif.</p>
+        <div class="hero-buttons">
+            <a href="index.html" class="btn btn-outline">🏠 Beranda</a>
+            <a href="#uji-formatif" class="btn btn-primary">📝 Uji Formatif Bab 1</a>
+            <a href="2.html" class="btn btn-outline">Bab Selanjutnya →</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- A. Pengertian -->
+        <div class="section-block">
+            <h2>A. Pengertian dan Hakikat Descriptive Text</h2>
+            <p><strong>Descriptive Text</strong> merupakan salah satu jenis teks dalam bahasa Inggris yang berfungsi untuk menggambarkan seseorang, tempat, atau benda tertentu secara spesifik dan terperinci. Teks ini bertujuan memberikan gambaran yang jelas kepada pembaca sehingga mereka seolah-olah dapat melihat, mendengar, atau merasakan apa yang dideskripsikan.</p>
+            <p>Dalam bab ini, fokus pembelajaran diarahkan pada deskripsi tokoh <em>Great Athletes</em> (atlet-atlet hebat) baik dari kancah nasional maupun internasional. Melalui tokoh-tokoh ini, <strong>siswa</strong> tidak hanya belajar aspek kebahasaan, tetapi juga memperoleh inspirasi dari perjuangan, dedikasi, dan prestasi para atlet.</p>
+            
+            <h3>Definisi Menurut Para Ahli</h3>
+            <div class="definition-box">
+                <p>"Descriptive text is a text which says what a person or a thing is like. Its purpose is to describe and reveal a particular person, place, or thing."</p>
+                <span class="source">— Gerot & Wignell (2019)</span>
+            </div>
+            <div class="definition-box">
+                <p>"A descriptive text is a text that describes a particular person, place, or thing in detail so that the reader can visualize it clearly."</p>
+                <span class="source">— Anderson (2020)</span>
+            </div>
+            <p>Dalam konteks Kurikulum Merdeka (Kemendikbudristek, 2022), teks deskriptif menjadi fondasi penting bagi <strong>siswa</strong> kelas X untuk mengembangkan kemampuan literasi membaca dan menulis secara terstruktur.</p>
+        </div>
+
+        <!-- B. Fungsi dan Tujuan -->
+        <div class="section-block">
+            <h2>B. Fungsi dan Tujuan Komunikatif</h2>
+            <p>Descriptive text memiliki beberapa fungsi strategis dalam komunikasi:</p>
+            <ol>
+                <li><strong>Fungsi Deskriptif</strong> — Memberikan gambaran rinci tentang objek tertentu agar pembaca dapat membayangkannya dengan jelas.</li>
+                <li><strong>Fungsi Informatif</strong> — Menyampaikan informasi faktual tentang ciri fisik, sifat, dan pencapaian tokoh.</li>
+                <li><strong>Fungsi Inspiratif</strong> — Melalui deskripsi atlet hebat, <strong>siswa</strong> termotivasi untuk meneladani karakter positif seperti disiplin, kerja keras, dan sportivitas.</li>
+                <li><strong>Fungsi Estetis</strong> — Menggunakan pilihan kata (adjective) yang indah untuk menciptakan kesan mendalam pada pembaca.</li>
+            </ol>
+            <p><strong>Tujuan Komunikatif (Communicative Purpose):</strong> To describe a particular person, place, or thing specifically — menggambarkan orang, tempat, atau benda tertentu secara spesifik.</p>
+        </div>
+
+        <!-- C. Struktur Generik -->
+        <div class="section-block">
+            <h2>C. Struktur Generik (Generic Structure)</h2>
+            <p>Descriptive text memiliki dua bagian utama yang harus dipahami oleh setiap <strong>siswa</strong>:</p>
+            
+            <h3>1. Identification (Identifikasi)</h3>
+            <p>Paragraf pembuka yang memperkenalkan <strong>siapa</strong> atau <strong>apa</strong> yang akan dideskripsikan. Bagian ini biasanya memuat nama tokoh, latar belakang singkat, dan alasan mengapa tokoh tersebut menarik untuk dibahas.</p>
+            
+            <h3>2. Description (Deskripsi)</h3>
+            <p>Bagian inti yang menjelaskan ciri-ciri objek secara rinci, meliputi:</p>
+            <ul>
+                <li><strong>Physical Appearance</strong> — ciri fisik (tinggi, warna kulit, bentuk tubuh)</li>
+                <li><strong>Personality Traits</strong> — sifat kepribadian (disciplined, humble, determined)</li>
+                <li><strong>Achievements</strong> — prestasi yang diraih</li>
+                <li><strong>Habits / Quality</strong> — kebiasaan atau kualitas khusus</li>
+            </ul>
+        </div>
+
+        <!-- D. Ciri Kebahasaan -->
+        <div class="section-block">
+            <h2>D. Ciri Kebahasaan (Language Features)</h2>
+            <ul>
+                <li><strong>Simple Present Tense</strong> — digunakan karena mendeskripsikan fakta atau kebenaran umum. Contoh: <em>"Lionel Messi <u>plays</u> as a forward."</em></li>
+                <li><strong>Specific Noun</strong> — objek yang dibahas bersifat spesifik, bukan umum. Contoh: <em>"Susi Susanti"</em> (bukan <em>"a player"</em>).</li>
+                <li><strong>Adjectives</strong> — kata sifat untuk memperjelas noun. Contoh: <em>talented, agile, disciplined, humble, legendary</em>.</li>
+                <li><strong>Action Verbs</strong> — kata kerja yang menunjukkan aktivitas. Contoh: <em>run, kick, train, compete, win</em>.</li>
+                <li><strong>Figurative Language</strong> (opsional) — simile atau metafora untuk memperindah deskripsi. Contoh: <em>"He runs like the wind."</em></li>
+            </ul>
+        </div>
+
+        <!-- E. Contoh Teks -->
+        <div class="section-block">
+            <h2>E. Contoh Teks: Great Athletes</h2>
+            
+            <div class="example-box">
+                <h4>Susi Susanti — The Badminton Legend of Indonesia</h4>
+                <span class="structure-tag">[Identification]</span>
+                <p>Susi Susanti is a former Indonesian professional badminton player. She is widely regarded as one of the greatest female badminton players of all time and a national hero of Indonesia.</p>
+                <br>
+                <span class="structure-tag">[Description]</span>
+                <p>She was born on February 11, 1971, in Tasikmalaya, West Java. Physically, she is not very tall, but she is known for her incredible agility, speed, and deceptive shots on the court. She is a disciplined, humble, and determined person who always trains hard.</p>
+                <p>Her greatest achievement was winning the gold medal at the 1992 Barcelona Olympics, making her the first Indonesian to ever win an Olympic gold medal. This historic moment made her a legend in Indonesian sports. She retired from professional badminton in 1998 and is now a respected figure in Indonesian sports management.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>Lionel Messi — The Genius of Football</h4>
+                <span class="structure-tag">[Identification]</span>
+                <p>Lionel Andrés Messi is an Argentine professional footballer who is widely considered one of the greatest players in the history of the sport.</p>
+                <br>
+                <span class="structure-tag">[Description]</span>
+                <p>He was born on June 24, 1987, in Rosario, Argentina. Messi is 1.70 meters tall, which is relatively short for a footballer, but his low center of gravity allows him to change direction faster than any other player. He is known for his extraordinary dribbling, vision, and goal-scoring ability.</p>
+                <p>Messi has won the Ballon d'Or eight times, the most in history. He led Argentina to win the FIFA World Cup 2022 in Qatar, completing his legendary career. Despite his fame, he is known as a quiet, family-oriented, and humble person.</p>
+            </div>
+        </div>
+
+        <!-- F. Tantangan -->
+        <div class="section-block">
+            <h2>F. Tantangan dalam Menulis Descriptive Text</h2>
+            <p>Dalam praktiknya, <strong>siswa</strong> sering menghadapi beberapa tantangan saat menyusun descriptive text:</p>
+            <ol>
+                <li><strong>Keterbatasan Kosakata (Vocabulary)</strong> — <strong>siswa</strong> kesulitan menemukan adjective yang tepat untuk menggambarkan objek.</li>
+                <li><strong>Penguasaan Tenses</strong> — kekeliruan menggunakan Simple Past Tense padahal seharusnya Simple Present Tense.</li>
+                <li><strong>Struktur Teks</strong> — kesulitan membedakan bagian Identification dan Description.</li>
+                <li><strong>Spesifisitas Objek</strong> — <strong>siswa</strong> cenderung mendeskripsikan objek secara umum, bukan spesifik.</li>
+                <li><strong>Koherensi Antarparagraf</strong> — alur deskripsi kurang terstruktur sehingga pembaca sulit mengikuti.</li>
+            </ol>
+            <p>Solusinya adalah dengan memperbanyak membaca contoh teks, memperkaya kosakata adjective, dan berlatih menulis secara rutin dengan bimbingan guru.</p>
+        </div>
+
+        <!-- G. Relevansi -->
+        <div class="section-block">
+            <h2>G. Relevansi untuk Siswa MAS Ponpes Diniyah V Jurai</h2>
+            <p>Pembelajaran descriptive text di <strong>MAS Ponpes Diniyah V Jurai Sungai Pua</strong> memiliki kekhasan:</p>
+            <ul>
+                <li><strong>Integrasi Nilai Karakter</strong> — Melalui tokoh atlet, <strong>siswa</strong> meneladani nilai-nilai seperti disiplin, sportivitas, kerja keras, dan tawadhu (rendah hati).</li>
+                <li><strong>Kontekstualisasi Lokal</strong> — <strong>siswa</strong> dapat mendeskripsikan atlet lokal atau tokoh inspiratif di lingkungan pesantren.</li>
+                <li><strong>Penguatan Literasi</strong> — Menulis descriptive text melatih kemampuan literasi bahasa Inggris yang menjadi kompetensi abad 21.</li>
+                <li><strong>Persiapan Ujian</strong> — Materi ini menjadi fondasi untuk UTS (Bab 3) dan US (Bab 6).</li>
+            </ul>
+        </div>
+
+        <!-- Poin Penting Ujian -->
+        <div class="section-block">
+            <div class="important-box">
+                <h3><i class="fas fa-star gold-text"></i> Poin Penting untuk Ujian</h3>
+                <ul>
+                    <li>Pahami perbedaan antara descriptive text dengan recount text dan procedure text.</li>
+                    <li>Kuasai dua struktur generik: <strong>Identification</strong> dan <strong>Description</strong>.</li>
+                    <li>Hafalkan ciri kebahasaan: Simple Present Tense, Specific Noun, Adjective, Action Verb.</li>
+                    <li>Mampu mengidentifikasi informasi rinci dari teks deskriptif tentang atlet.</li>
+                    <li>Siapkan contoh konkret descriptive text tentang atlet nasional (Susi Susanti, Taufik Hidayat) dan internasional (Lionel Messi, Cristiano Ronaldo).</li>
+                    <li>Latihan menyusun descriptive text minimal 2 paragraf secara mandiri.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tabel Perbandingan -->
+        <div class="section-block">
+            <h2>Perbandingan Jenis Teks</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspek</th>
+                            <th>Descriptive Text (Bab 1)</th>
+                            <th>Recount Text (Bab 2)</th>
+                            <th>Procedure Text (Bab 4 & 5)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tujuan Komunikatif</strong></td>
+                            <td>Mendeskripsikan orang/tempat/benda tertentu secara spesifik.</td>
+                            <td>Menceritakan kembali pengalaman/peristiwa masa lalu.</td>
+                            <td>Menjelaskan cara membuat/melakukan sesuatu.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Struktur Generik</strong></td>
+                            <td>1. Identification<br>2. Description</td>
+                            <td>1. Orientation<br>2. Events<br>3. Reorientation</td>
+                            <td>1. Goal<br>2. Materials<br>3. Steps</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ciri Kebahasaan</strong></td>
+                            <td>Simple Present Tense, Specific Noun, Adjective, Action Verb</td>
+                            <td>Simple Past Tense, Temporal Connectives, Chronological order</td>
+                            <td>Imperative Sentence, Action Verbs, Adverb of Manner</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contoh Topik</strong></td>
+                            <td>Profil Lionel Messi, Susi Susanti</td>
+                            <td>Pengalaman Class Meeting</td>
+                            <td>Cara membuat Wedang Jahe</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- UJI FORMATIF -->
+        <div class="section-block" id="uji-formatif">
+            <h2>📝 Uji Formatif Bab 1</h2>
+            <p style="margin-bottom: 2rem;">Silakan isi identitas <strong>siswa</strong> di bawah ini sebelum mengerjakan soal. Pastikan semua jawaban terisi dengan benar.</p>
+
+            <form id="quizForm">
+                <div class="form-group">
+                    <label for="studentName">Nama Lengkap Siswa</label>
+                    <input type="text" id="studentName" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentNIS">NIS (Nomor Induk Siswa)</label>
+                    <input type="text" id="studentNIS" placeholder="Masukkan NIS Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentClass">Kelas</label>
+                    <input type="text" id="studentClass" placeholder="Contoh: X IPA 1" required>
+                </div>
+
+                <hr style="border-color: rgba(212, 175, 55, 0.2); margin: 2rem 0;">
+
+                <div class="question-block" data-correct="b">
+                    <p class="question-text">1. What is the communicative purpose of a descriptive text?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> a) To retell past events for entertainment.</label>
+                        <label><input type="radio" name="q1" value="b"> b) To describe a particular person, place, or thing specifically.</label>
+                        <label><input type="radio" name="q1" value="c"> c) To explain how to make something step by step.</label>
+                        <label><input type="radio" name="q1" value="d"> d) To persuade readers to do something.</label>
+                    </div>
+                </div>
+
+                <div class="question-block" data-correct="c">
+                    <p class="question-text">2. Which tense is predominantly used in descriptive text?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> a) Simple Past Tense</label>
+                        <label><input type="radio" name="q2" value="b"> b) Present Continuous Tense</label>
+                        <label><input type="radio" name="q2" value="c"> c) Simple Present Tense</label>
+                        <label><input type="radio" name="q2" value="d"> d) Present Perfect Tense</label>
+                    </div>
+                </div>
+
+                <div class="question-block" data-correct="a">
+                    <p class="question-text">3. "She is known for her incredible agility and speed." The word "incredible" is an example of...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> a) Adjective</label>
+                        <label><input type="radio" name="q3" value="b"> b) Adverb of time</label>
+                        <label><input type="radio" name="q3" value="c"> c) Conjunction</label>
+                        <label><input type="radio" name="q3" value="d"> d) Pronoun</label>
+                    </div>
+                </div>
+
+                <div class="question-block" data-correct="d">
+                    <p class="question-text">4. The first paragraph of a descriptive text that introduces the subject is called...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> a) Orientation</label>
+                        <label><input type="radio" name="q4" value="b"> b) Complication</label>
+                        <label><input type="radio" name="q4" value="c"> c) Resolution</label>
+                        <label><input type="radio" name="q4" value="d"> d) Identification</label>
+                    </div>
+                </div>
+
+                <div class="question-block" data-correct="b">
+                    <p class="question-text">5. Based on the example text, what made Susi Susanti a legendary figure in Indonesia?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> a) She was the tallest badminton player.</label>
+                        <label><input type="radio" name="q5" value="b"> b) She won the first Olympic gold medal for Indonesia.</label>
+                        <label><input type="radio" name="q5" value="c"> c) She invented a new badminton racket.</label>
+                        <label><input type="radio" name="q5" value="d"> d) She coached the national team to win the World Cup.</label>
+                    </div>
+                </div>
+
+                <div class="question-block" data-correct="c">
+                    <p class="question-text">6. Which of the following is NOT a language feature of descriptive text?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a"> a) Using adjectives to describe the subject.</label>
+                        <label><input type="radio" name="q6" value="b"> b) Using specific nouns to identify the subject.</label>
+                        <label><input type="radio" name="q6" value="c"> c) Using temporal connectives like "then" and "after that".</label>
+                        <label><input type="radio" name="q6" value="d"> d) Using simple present tense.</label>
+                    </div>
+                </div>
+
+                <div class="question-block" data-correct="a">
+                    <p class="question-text">7. "Lionel Messi is an Argentine professional footballer." The word "Argentine" indicates...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a"> a) His nationality</label>
+                        <label><input type="radio" name="q7" value="b"> b) His height</label>
+                        <label><input type="radio" name="q7" value="c"> c) His personality</label>
+                        <label><input type="radio" name="q7" value="d"> d) His achievement</label>
+                    </div>
+                </div>
+
+                <div class="question-block" data-correct="d">
+                    <p class="question-text">8. The second part of descriptive text that describes the subject in detail is called...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a"> a) Orientation</label>
+                        <label><input type="radio" name="q8" value="b"> b) Events</label>
+                        <label><input type="radio" name="q8" value="c"> c) Steps</label>
+                        <label><input type="radio" name="q8" value="d"> d) Description</label>
+                    </div>
+                </div>
+
+                <div class="question-block" data-correct="b">
+                    <p class="question-text">9. Which of the following athletes is mentioned in the example text as an Indonesian badminton legend?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a"> a) Lionel Messi</label>
+                        <label><input type="radio" name="q9" value="b"> b) Susi Susanti</label>
+                        <label><input type="radio" name="q9" value="c"> c) Cristiano Ronaldo</label>
+                        <label><input type="radio" name="q9" value="d"> d) Michael Jordan</label>
+                    </div>
+                </div>
+
+                <div class="question-block" data-correct="c">
+                    <p class="question-text">10. "He runs like the wind." This sentence uses...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a"> a) Simple Past Tense</label>
+                        <label><input type="radio" name="q10" value="b"> b) Imperative sentence</label>
+                        <label><input type="radio" name="q10" value="c"> c) Figurative language (simile)</label>
+                        <label><input type="radio" name="q10" value="d"> d) Temporal connective</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Kirim Jawaban & Lihat Nilai
+                </button>
+            </form>
+
+            <div id="result-box">
+                <h3>Hasil Uji Formatif</h3>
+                <p id="result-identity" style="font-size: 1.1rem; color: var(--color-gold-light);"></p>
+                <div class="score" id="result-score">0</div>
+                <p class="feedback" id="result-feedback"></p>
+                <button onclick="resetQuiz()" class="btn-submit" style="max-width: 300px; margin: 1rem auto;">
+                    <i class="fas fa-redo"></i> Ulangi Uji Formatif
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="chapter-nav">
+            <a href="index.html" class="btn btn-outline">🏠 Kembali ke Beranda</a>
+            <a href="2.html" class="btn btn-primary">Bab Selanjutnya →</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-brand">ENGLISH X</div>
+                <p>Buku daras untuk <strong>siswa</strong> kelas X. Teori, praktik, dan aplikasi pembelajaran bahasa Inggris dengan pendekatan modern dan berbasis karakter.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#about">Tentang Buku</a>
+                <a href="index.html#chapters">Daftar Bab</a>
+                <a href="index.html#references">Referensi</a>
+            </div>
+            <div class="footer-col">
+                <h4>Kontak</h4>
+                <p><strong>SRI MULYANI, S.Pd,Gr</strong></p>
+                <p>MAS Ponpes Diniyah V Jurai Sungai Pua</p>
+                <a href="mailto:srimulyanispd85@gmail.com">srimulyanispd85@gmail.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 SRI MULYANI, S.Pd,Gr. Hak cipta dilindungi.<br>
+            Didesain dengan standar Modern-Stylish-Luxury.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Formative Test -->
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('studentName').value.trim();
+            const nis = document.getElementById('studentNIS').value.trim();
+            const kelas = document.getElementById('studentClass').value.trim();
+
+            if (!name || !nis || !kelas) {
+                alert("Harap lengkapi Nama Siswa, NIS, dan Kelas sebelum mengirim jawaban.");
+                return;
+            }
+
+            let score = 0;
+            const totalQuestions = 10;
+            const pointsPerQuestion = 100 / totalQuestions;
+            const questionBlocks = document.querySelectorAll('.question-block');
+
+            let allAnswered = true;
+            questionBlocks.forEach((block, index) => {
+                const questionNum = index + 1;
+                const selectedOption = document.querySelector(`input[name="q${questionNum}"]:checked`);
+                const correctAnswer = block.getAttribute('data-correct');
+
+                block.querySelectorAll('label').forEach(label => {
+                    label.classList.remove('correct-answer', 'wrong-answer');
+                });
+
+                if (!selectedOption) {
+                    allAnswered = false;
+                } else {
+                    const selectedValue = selectedOption.value;
+                    const selectedLabel = selectedOption.parentElement;
+
+                    if (selectedValue === correctAnswer) {
+                        score += pointsPerQuestion;
+                        selectedLabel.classList.add('correct-answer');
+                    } else {
+                        selectedLabel.classList.add('wrong-answer');
+                        block.querySelector(`input[value="${correctAnswer}"]`).parentElement.classList.add('correct-answer');
+                    }
+                }
+            });
+
+            if (!allAnswered) {
+                alert("Mohon jawab semua pertanyaan sebelum mengirim.");
+                return;
+            }
+
+            const resultBox = document.getElementById('result-box');
+            const resultIdentity = document.getElementById('result-identity');
+            const resultScore = document.getElementById('result-score');
+            const resultFeedback = document.getElementById('result-feedback');
+
+            resultIdentity.innerHTML = `<strong>Siswa:</strong> ${name} | <strong>NIS:</strong> ${nis} | <strong>Kelas:</strong> ${kelas}`;
+            resultScore.textContent = Math.round(score);
+
+            if (score === 100) {
+                resultFeedback.textContent = "Luar biasa! Pemahaman Anda tentang Descriptive Text sangat sempurna. Masya Allah!";
+            } else if (score >= 80) {
+                resultFeedback.textContent = "Bagus sekali! Anda telah memahami konsep dasar dengan sangat baik.";
+            } else if (score >= 60) {
+                resultFeedback.textContent = "Cukup baik. Silakan pelajari kembali bagian struktur dan ciri kebahasaan.";
+            } else {
+                resultFeedback.textContent = "Perlu bimbingan lebih lanjut. Silakan baca ulang materi dan coba lagi.";
+            }
+
+            resultBox.style.display = 'block';
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            document.querySelectorAll('#quizForm input').forEach(input => input.disabled = true);
+            document.querySelector('.btn-submit').style.display = 'none';
+        });
+
+        function resetQuiz() {
+            document.getElementById('quizForm').reset();
+            document.querySelectorAll('#quizForm input').forEach(input => input.disabled = false);
+            document.querySelector('.btn-submit').style.display = 'inline-flex';
+            document.getElementById('result-box').style.display = 'none';
+            document.querySelectorAll('label').forEach(label => {
+                label.classList.remove('correct-answer', 'wrong-answer');
+            });
+            document.getElementById('uji-formatif').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
